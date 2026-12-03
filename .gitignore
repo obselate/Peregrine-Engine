@@ -1,0 +1,8 @@
+.engine/
+.venv/
+__pycache__/
+*.pyc
+models/*.gguf
+models/*.part
+models/*.safetensors
+models/.q5_cache/

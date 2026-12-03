@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1380" width="1000" height="1380">
+<rect width="1000" height="1380" fill="#000000"/>
+<rect x="20" y="20" width="960" height="1340" fill="#0b0b0b" stroke="#262626" stroke-width="1"/>
+<g transform="translate(46, 38) scale(0.36)" fill="#ffffff"><polygon points="158.54,188.00 137.40,174.03 117.41,149.83 65.66,134.43 41.46,38.78 90.53,86.70 72.74,51.70 82.21,55.81 83.45,45.57 104.78,78.48 87.85,12.00 158.54,80.77 146.01,133.29 157.01,162.65"/></g>
+<text x="132" y="72" fill="#ffffff" font-family="Archivo" font-size="28" font-weight="800" letter-spacing="5">PEREGRINE V2</text>
+<text x="132" y="96" fill="#ffb000" font-family="IBM Plex Mono" font-size="12" font-weight="500" letter-spacing="1.6">TECHNICAL BREAKDOWN · ORNITH-1.5-35B-A3B ON STRIX HALO (GFX1151)</text>
+<text x="952" y="72" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" text-anchor="end">RYZEN AI MAX+ 395 · 125 GiB</text>
+<text x="952" y="92" fill="#606060" font-family="IBM Plex Mono" font-size="11" text-anchor="end">EXACT TOP-8 ROUTING · NO POOLING</text>
+<line x1="20" y1="122" x2="980" y2="122" stroke="#262626" stroke-width="1"/>
+<text x="44" y="152" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="700" letter-spacing="2">01 · ENGINEERING SPEED LADDER (ZERO LOSSY EXPERT POOLING)</text>
+<rect x="44" y="168" width="216" height="150" fill="#000000" stroke="#3a3a3a" stroke-width="1"/>
+<text x="58" y="192" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" font-weight="500" letter-spacing="1.2">BASE MODEL</text>
+<text x="58" y="214" fill="#ffffff" font-family="Archivo" font-size="13.5" font-weight="700">Stock Ornith Q8_0</text>
+<text x="58" y="258" fill="#ffffff" font-family="Archivo" font-size="30" font-weight="800">50.2 tok/s</text>
+<text x="58" y="282" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="9.5">35.28 GiB · AR baseline</text>
+<text x="58" y="304" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700">1.00x</text>
+<text x="268" y="248" fill="#606060" font-family="IBM Plex Mono" font-size="16" text-anchor="middle">&#8594;</text>
+<rect x="276" y="168" width="216" height="150" fill="#000000" stroke="#3a3a3a" stroke-width="1"/>
+<text x="290" y="192" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" font-weight="500" letter-spacing="1.2">RUNG 1 · ENGINE</text>
+<text x="290" y="214" fill="#ffffff" font-family="Archivo" font-size="13.5" font-weight="700">Fused GDN/Attn + MTP3</text>
+<text x="290" y="258" fill="#ffffff" font-family="Archivo" font-size="30" font-weight="800">93.4 tok/s</text>
+<text x="290" y="282" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="9.5">65k Q4_0 draft head · 0.000 KLD</text>
+<text x="290" y="304" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700">1.86x</text>
+<text x="500" y="248" fill="#606060" font-family="IBM Plex Mono" font-size="16" text-anchor="middle">&#8594;</text>
+<rect x="508" y="168" width="216" height="150" fill="#000000" stroke="#ffb000" stroke-width="1.5"/>
+<text x="522" y="192" fill="#ffb000" font-family="IBM Plex Mono" font-size="10" font-weight="500" letter-spacing="1.2">RUNG 2 · WEIGHTS</text>
+<text x="522" y="214" fill="#ffffff" font-family="Archivo" font-size="13.5" font-weight="700">BF16->Q5_0 Routed Exps</text>
+<text x="522" y="258" fill="#ffffff" font-family="Archivo" font-size="30" font-weight="800">109.3 tok/s</text>
+<text x="522" y="282" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="9.5">23.75 GiB · 99.08% prob retention</text>
+<text x="522" y="304" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700">2.18x</text>
+<text x="732" y="248" fill="#606060" font-family="IBM Plex Mono" font-size="16" text-anchor="middle">&#8594;</text>
+<rect x="740" y="168" width="216" height="150" fill="#000000" stroke="#3a3a3a" stroke-width="1"/>
+<text x="754" y="192" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" font-weight="500" letter-spacing="1.2">RUNG 3 · GUARD</text>
+<text x="754" y="214" fill="#ffffff" font-family="Archivo" font-size="13.5" font-weight="700">8-Gram Loop Breaker + EOG</text>
+<text x="754" y="258" fill="#ffffff" font-family="Archivo" font-size="30" font-weight="800">0 Loops</text>
+<text x="754" y="282" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="9.5">IDLE &amp; think guard · 0 distortion</text>
+<text x="754" y="304" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700">100% pass</text>
+<line x1="20" y1="340" x2="980" y2="340" stroke="#262626" stroke-width="1"/>
+<text x="44" y="370" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="700" letter-spacing="2">02 · UNIFIED MEMORY FOOTPRINT ON 125 GiB STRIX HALO (WEIGHTS + 64K SERVING CONTEXT)</text>
+<text x="44" y="404" fill="#ffffff" font-family="Archivo" font-size="12.5" font-weight="700">Peregrine v2 (Q5_0-exps)</text>
+<rect x="290" y="390" width="662" height="18" fill="#000000" stroke="#262626" stroke-width="1"/>
+<rect x="290" y="390" width="125.8" height="18" fill="#ffffff"/>
+<rect x="415.8" y="390" width="35.7" height="18" fill="#ffb000"/>
+<text x="459.5" y="403" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10.5">30.5 GiB · fits w/ all 4 NRAM models (89/120 GiB GTT)</text>
+<text x="44" y="442" fill="#9a9a9a" font-family="Archivo" font-size="12.5" font-weight="400">Base Ornith-1.5-35B (Q8_0)</text>
+<rect x="290" y="428" width="662" height="18" fill="#000000" stroke="#262626" stroke-width="1"/>
+<rect x="290" y="428" width="186.8" height="18" fill="#666666"/>
+<rect x="476.8" y="428" width="35.7" height="18" fill="#7c580a"/>
+<text x="520.6" y="441" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10.5">42.0 GiB active · 83.0 GiB free</text>
+<text x="44" y="480" fill="#9a9a9a" font-family="Archivo" font-size="12.5" font-weight="400">Qwen3.8-Flash-Next (UD-Q4_K_XL)</text>
+<rect x="290" y="466" width="662" height="18" fill="#000000" stroke="#262626" stroke-width="1"/>
+<rect x="290" y="466" width="528.0" height="18" fill="#444444"/>
+<rect x="818.0" y="466" width="47.7" height="18" fill="#7c580a"/>
+<text x="300.0" y="479" fill="#ffffff" font-family="IBM Plex Mono" font-size="10.5">108.7 GiB active · ~16 GiB left (near ceiling)</text>
+<line x1="20" y1="518" x2="980" y2="518" stroke="#262626" stroke-width="1"/>
+<text x="44" y="548" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="700" letter-spacing="2">03 · CONTEXT-WINDOW SCALING (1K TO 64K, COLD PREFILL &amp; SINGLE-STREAM DECODE)</text>
+<line x1="44" y1="568" x2="66" y2="568" stroke="#ffffff" stroke-width="2.6"/>
+<text x="72" y="572" fill="#ffffff" font-family="IBM Plex Mono" font-size="10.5">Peregrine v2 Q5_0</text>
+<line x1="230" y1="568" x2="252" y2="568" stroke="#a8a8a8" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="258" y="572" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10.5">Peregrine v2 Q8_0</text>
+<line x1="416" y1="568" x2="438" y2="568" stroke="#707070" stroke-width="1.5"/>
+<text x="444" y="572" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10.5">Qwen3.5-35B Q4</text>
+<line x1="602" y1="568" x2="624" y2="568" stroke="#ffb000" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="630" y="572" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10.5">Base Ornith Q8_0</text>
+<line x1="788" y1="568" x2="810" y2="568" stroke="#484848" stroke-width="1.4" stroke-dasharray="2 3"/>
+<text x="816" y="572" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10.5">Qwen3.8-27B Q4</text>
+<rect x="44" y="584" width="444" height="240" fill="#000000" stroke="#262626" stroke-width="1"/>
+<text x="60" y="608" fill="#9a9a9a" font-family="Archivo" font-size="10.5" font-weight="700" letter-spacing="1.5">DECODE THROUGHPUT (TOK/S)</text>
+<line x1="96" y1="790.0" x2="466" y2="790.0" stroke="#262626" stroke-width="1"/>
+<text x="90" y="793.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">0</text>
+<line x1="96" y1="749.0" x2="466" y2="749.0" stroke="#262626" stroke-width="1"/>
+<text x="90" y="752.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">30</text>
+<line x1="96" y1="708.0" x2="466" y2="708.0" stroke="#262626" stroke-width="1"/>
+<text x="90" y="711.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">60</text>
+<line x1="96" y1="667.0" x2="466" y2="667.0" stroke="#262626" stroke-width="1"/>
+<text x="90" y="670.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">90</text>
+<line x1="96" y1="626.0" x2="466" y2="626.0" stroke="#262626" stroke-width="1"/>
+<text x="90" y="629.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">120</text>
+<text x="96.0" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">1k</text>
+<text x="188.5" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">8k</text>
+<text x="281.0" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">16k</text>
+<text x="373.5" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">32k</text>
+<text x="466.0" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">64k</text>
+<polyline fill="none" stroke="#ffffff" stroke-width="2.6" points="96.0,655.2 188.5,678.8 281.0,677.5 373.5,707.7 466.0,715.2"/>
+<circle cx="96.0" cy="655.2" r="2.8" fill="#ffffff"/>
+<circle cx="188.5" cy="678.8" r="2.8" fill="#ffffff"/>
+<circle cx="281.0" cy="677.5" r="2.8" fill="#ffffff"/>
+<circle cx="373.5" cy="707.7" r="2.8" fill="#ffffff"/>
+<circle cx="466.0" cy="715.2" r="2.8" fill="#ffffff"/>
+<polyline fill="none" stroke="#a8a8a8" stroke-width="1.8" stroke-dasharray="6 3" points="96.0,680.0 188.5,697.3 281.0,702.5 373.5,703.6 466.0,723.6"/>
+<circle cx="96.0" cy="680.0" r="2.0" fill="#a8a8a8"/>
+<circle cx="188.5" cy="697.3" r="2.0" fill="#a8a8a8"/>
+<circle cx="281.0" cy="702.5" r="2.0" fill="#a8a8a8"/>
+<circle cx="373.5" cy="703.6" r="2.0" fill="#a8a8a8"/>
+<circle cx="466.0" cy="723.6" r="2.0" fill="#a8a8a8"/>
+<polyline fill="none" stroke="#707070" stroke-width="1.5" points="96.0,709.8 188.5,712.9 281.0,716.1 373.5,721.5 466.0,729.3"/>
+<circle cx="96.0" cy="709.8" r="2.0" fill="#707070"/>
+<circle cx="188.5" cy="712.9" r="2.0" fill="#707070"/>
+<circle cx="281.0" cy="716.1" r="2.0" fill="#707070"/>
+<circle cx="373.5" cy="721.5" r="2.0" fill="#707070"/>
+<circle cx="466.0" cy="729.3" r="2.0" fill="#707070"/>
+<polyline fill="none" stroke="#ffb000" stroke-width="1.8" stroke-dasharray="5 4" points="96.0,724.4 188.5,723.9 281.0,726.0 373.5,730.1 466.0,736.7"/>
+<circle cx="96.0" cy="724.4" r="2.0" fill="#ffb000"/>
+<circle cx="188.5" cy="723.9" r="2.0" fill="#ffb000"/>
+<circle cx="281.0" cy="726.0" r="2.0" fill="#ffb000"/>
+<circle cx="373.5" cy="730.1" r="2.0" fill="#ffb000"/>
+<circle cx="466.0" cy="736.7" r="2.0" fill="#ffb000"/>
+<polyline fill="none" stroke="#484848" stroke-width="1.4" stroke-dasharray="2 3" points="96.0,755.8 188.5,756.4 281.0,765.3 373.5,764.4 466.0,765.4"/>
+<circle cx="96.0" cy="755.8" r="2.0" fill="#484848"/>
+<circle cx="188.5" cy="756.4" r="2.0" fill="#484848"/>
+<circle cx="281.0" cy="765.3" r="2.0" fill="#484848"/>
+<circle cx="373.5" cy="764.4" r="2.0" fill="#484848"/>
+<circle cx="466.0" cy="765.4" r="2.0" fill="#484848"/>
+<rect x="512" y="584" width="444" height="240" fill="#000000" stroke="#262626" stroke-width="1"/>
+<text x="528" y="608" fill="#9a9a9a" font-family="Archivo" font-size="10.5" font-weight="700" letter-spacing="1.5">COLD PREFILL THROUGHPUT (TOK/S)</text>
+<line x1="564" y1="790.0" x2="934" y2="790.0" stroke="#262626" stroke-width="1"/>
+<text x="558" y="793.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">0</text>
+<line x1="564" y1="749.0" x2="934" y2="749.0" stroke="#262626" stroke-width="1"/>
+<text x="558" y="752.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">800</text>
+<line x1="564" y1="708.0" x2="934" y2="708.0" stroke="#262626" stroke-width="1"/>
+<text x="558" y="711.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">1600</text>
+<line x1="564" y1="667.0" x2="934" y2="667.0" stroke="#262626" stroke-width="1"/>
+<text x="558" y="670.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">2400</text>
+<line x1="564" y1="626.0" x2="934" y2="626.0" stroke="#262626" stroke-width="1"/>
+<text x="558" y="629.5" fill="#606060" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end">3200</text>
+<text x="564.0" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">1k</text>
+<text x="656.5" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">8k</text>
+<text x="749.0" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">16k</text>
+<text x="841.5" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">32k</text>
+<text x="934.0" y="808" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">64k</text>
+<polyline fill="none" stroke="#ffffff" stroke-width="2.6" points="564.0,671.4 656.5,673.9 749.0,681.6 841.5,718.8 934.0,716.1"/>
+<circle cx="564.0" cy="671.4" r="2.8" fill="#ffffff"/>
+<circle cx="656.5" cy="673.9" r="2.8" fill="#ffffff"/>
+<circle cx="749.0" cy="681.6" r="2.8" fill="#ffffff"/>
+<circle cx="841.5" cy="718.8" r="2.8" fill="#ffffff"/>
+<circle cx="934.0" cy="716.1" r="2.8" fill="#ffffff"/>
+<polyline fill="none" stroke="#a8a8a8" stroke-width="1.8" stroke-dasharray="6 3" points="564.0,701.1 656.5,663.2 749.0,674.3 841.5,711.7 934.0,729.6"/>
+<circle cx="564.0" cy="701.1" r="2.0" fill="#a8a8a8"/>
+<circle cx="656.5" cy="663.2" r="2.0" fill="#a8a8a8"/>
+<circle cx="749.0" cy="674.3" r="2.0" fill="#a8a8a8"/>
+<circle cx="841.5" cy="711.7" r="2.0" fill="#a8a8a8"/>
+<circle cx="934.0" cy="729.6" r="2.0" fill="#a8a8a8"/>
+<polyline fill="none" stroke="#707070" stroke-width="1.5" points="564.0,654.2 656.5,650.8 749.0,662.5 841.5,678.9 934.0,727.3"/>
+<circle cx="564.0" cy="654.2" r="2.0" fill="#707070"/>
+<circle cx="656.5" cy="650.8" r="2.0" fill="#707070"/>
+<circle cx="749.0" cy="662.5" r="2.0" fill="#707070"/>
+<circle cx="841.5" cy="678.9" r="2.0" fill="#707070"/>
+<circle cx="934.0" cy="727.3" r="2.0" fill="#707070"/>
+<polyline fill="none" stroke="#ffb000" stroke-width="1.8" stroke-dasharray="5 4" points="564.0,677.1 656.5,641.2 749.0,654.3 841.5,675.4 934.0,702.1"/>
+<circle cx="564.0" cy="677.1" r="2.0" fill="#ffb000"/>
+<circle cx="656.5" cy="641.2" r="2.0" fill="#ffb000"/>
+<circle cx="749.0" cy="654.3" r="2.0" fill="#ffb000"/>
+<circle cx="841.5" cy="675.4" r="2.0" fill="#ffb000"/>
+<circle cx="934.0" cy="702.1" r="2.0" fill="#ffb000"/>
+<polyline fill="none" stroke="#484848" stroke-width="1.4" stroke-dasharray="2 3" points="564.0,768.6 656.5,769.5 749.0,772.3 841.5,776.9 934.0,780.4"/>
+<circle cx="564.0" cy="768.6" r="2.0" fill="#484848"/>
+<circle cx="656.5" cy="769.5" r="2.0" fill="#484848"/>
+<circle cx="749.0" cy="772.3" r="2.0" fill="#484848"/>
+<circle cx="841.5" cy="776.9" r="2.0" fill="#484848"/>
+<circle cx="934.0" cy="780.4" r="2.0" fill="#484848"/>
+<line x1="20" y1="844" x2="980" y2="844" stroke="#262626" stroke-width="1"/>
+<text x="44" y="874" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="700" letter-spacing="2">04 · STRIX HALO BENCHMARK MATRIX (MEASURED 6-ARM SUITE + GUFO / HALOGEN REFERENCE)</text>
+<text x="44" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="start">MODEL / ENGINE</text>
+<text x="316" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">SIZE</text>
+<text x="386" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">1K TG</text>
+<text x="456" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">64K TG</text>
+<text x="534" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">PEAK PP</text>
+<text x="614" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">1K TTFT</text>
+<text x="694" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">64K TTFT</text>
+<text x="764" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">SWE-V</text>
+<text x="826" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">TS/15</text>
+<text x="884" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">PY/15</text>
+<text x="956" y="904" fill="#9a9a9a" font-family="Archivo" font-size="10" font-weight="700" letter-spacing="1.1" text-anchor="end">EVAL</text>
+<line x1="44" y1="914" x2="956" y2="914" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="40" y="920" width="920" height="32" fill="#151515"/>
+<text x="44" y="942" fill="#ffffff" font-family="Archivo" font-size="11.5" font-weight="700" text-anchor="start">Peregrine v2 (Q5_0-exps MTP3)</text>
+<text x="316" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">23.8G</text>
+<text x="386" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">98.6</text>
+<text x="456" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">54.7</text>
+<text x="534" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">2,313</text>
+<text x="614" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">468ms</text>
+<text x="694" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">44.4s</text>
+<text x="764" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">79.0%</text>
+<text x="826" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">13/15</text>
+<text x="884" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">4/15</text>
+<text x="956" y="942" fill="#ffffff" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">23/38</text>
+<line x1="44" y1="954" x2="956" y2="954" stroke="#262626" stroke-width="1"/>
+<text x="44" y="982" fill="#d8d8d8" font-family="Archivo" font-size="11.5" font-weight="500" text-anchor="start">Peregrine v2 Opt1 (Q8_0 MTP3)</text>
+<text x="316" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">35.3G</text>
+<text x="386" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">80.5</text>
+<text x="456" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">48.6</text>
+<text x="534" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">2,473</text>
+<text x="614" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">615ms</text>
+<text x="694" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">54.4s</text>
+<text x="764" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">79.0%</text>
+<text x="826" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">9/15</text>
+<text x="884" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">7/15</text>
+<text x="956" y="982" fill="#d8d8d8" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" text-anchor="end">22/38</text>
+<line x1="44" y1="994" x2="956" y2="994" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1022" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="400" text-anchor="start">Base Ornith-1.5-35B (Q8_0 AR)</text>
+<text x="316" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">35.3G</text>
+<text x="386" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">48.0</text>
+<text x="456" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">39.0</text>
+<text x="534" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">2,904</text>
+<text x="614" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">464ms</text>
+<text x="694" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">37.4s</text>
+<text x="764" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">79.0%</text>
+<text x="826" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">15/15</text>
+<text x="884" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">7/15</text>
+<text x="956" y="1022" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">29/38</text>
+<line x1="44" y1="1034" x2="956" y2="1034" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1062" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="400" text-anchor="start">Qwen3.5-35B-A3B (UD-Q4_K_XL)</text>
+<text x="316" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">20.7G</text>
+<text x="386" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">58.7</text>
+<text x="456" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">44.4</text>
+<text x="534" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">2,716</text>
+<text x="614" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">413ms</text>
+<text x="694" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">52.4s</text>
+<text x="764" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">73.4%</text>
+<text x="826" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">13/15</text>
+<text x="884" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">7/15</text>
+<text x="956" y="1062" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">25/38</text>
+<line x1="44" y1="1074" x2="956" y2="1074" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1102" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="400" text-anchor="start">Qwen3.5-35B-A3B (Q8_0 AR)</text>
+<text x="316" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">34.4G</text>
+<text x="386" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">54.0</text>
+<text x="456" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">42.1</text>
+<text x="534" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">2,605</text>
+<text x="614" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">462ms</text>
+<text x="694" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">47.0s</text>
+<text x="764" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">73.4%</text>
+<text x="826" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">11/15</text>
+<text x="884" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">11/15</text>
+<text x="956" y="1102" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">27/38</text>
+<line x1="44" y1="1114" x2="956" y2="1114" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1142" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="400" text-anchor="start">Qwen3.8-27B Dense (Q4 MTP)</text>
+<text x="316" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">16.4G</text>
+<text x="386" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">25.0</text>
+<text x="456" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">18.0</text>
+<text x="534" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">418</text>
+<text x="614" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">2.45s</text>
+<text x="694" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">341.6s</text>
+<text x="764" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">79.0%*</text>
+<text x="826" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">13/15</text>
+<text x="884" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">14/15</text>
+<text x="956" y="1142" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">33/38</text>
+<line x1="44" y1="1154" x2="956" y2="1154" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1182" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="400" text-anchor="start">Qwen3.8-Flash-Next (Halogen*)</text>
+<text x="316" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">99.7G</text>
+<text x="386" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">68.0</text>
+<text x="456" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">55.0</text>
+<text x="534" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">1,950</text>
+<text x="614" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">520ms</text>
+<text x="694" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">34.0s</text>
+<text x="764" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">74.7%</text>
+<text x="826" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">-</text>
+<text x="884" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">-</text>
+<text x="956" y="1182" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">ref*</text>
+<line x1="44" y1="1194" x2="956" y2="1194" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1222" fill="#9a9a9a" font-family="Archivo" font-size="11.5" font-weight="400" text-anchor="start">Qwen3.8-Flash-Next (Gufo*)</text>
+<text x="316" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">99.7G</text>
+<text x="386" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">44.5</text>
+<text x="456" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">39.2</text>
+<text x="534" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">1,749</text>
+<text x="614" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">580ms</text>
+<text x="694" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">41.0s</text>
+<text x="764" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">74.7%</text>
+<text x="826" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">-</text>
+<text x="884" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">-</text>
+<text x="956" y="1222" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="11.5" font-weight="400" text-anchor="end">ref*</text>
+<line x1="44" y1="1234" x2="956" y2="1234" stroke="#262626" stroke-width="1"/>
+<text x="44" y="1266" fill="#ffb000" font-family="Archivo" font-size="11.5" font-weight="700" text-anchor="start">Peregrine v2 vs Base Ornith-1.5-35B</text>
+<text x="316" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">-11.5G</text>
+<text x="386" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">2.05x</text>
+<text x="456" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">1.40x</text>
+<text x="534" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">0.80x</text>
+<text x="614" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">0.99x</text>
+<text x="694" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">0.84x</text>
+<text x="764" y="1266" fill="#ffb000" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" text-anchor="end">99.1% fid</text>
+<text x="44" y="1324" fill="#606060" font-family="IBM Plex Mono" font-size="10">Live 38-pt eval: TS/15 (Deno 2.9.8 TS 6.0 strict + zero-any + runtime), PY/15 (2D rain, expr parser, async DAG, 5.4k edit), Math/4, Loop/4.</text>
+<text x="44" y="1342" fill="#606060" font-family="IBM Plex Mono" font-size="10">*Ref baselines: Qwen3.8-27B QwenSWEBench 79.0% (61.7% Pro); Flash-Next 125B (99.7 GiB / 107 GB) via Halo Gufo audit &amp; Halogen GitHub repo.</text>
+</svg>

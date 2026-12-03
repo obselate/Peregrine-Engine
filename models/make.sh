@@ -1,0 +1,65 @@
+#!/bin/bash
+# usage: models/make.sh
+# Downloads or builds the Peregrine v2 GGUF in models/.
+#   PEREGRINE_GGUF_URL=<url> : download a pre-built Peregrine v2 GGUF directly
+#   MODE=q5-exps (default)   : build 23.75 GiB hybrid Q8_0 trunk + Q5_0 experts + Q4_0 65k draft head
+#   MODE=q8                  : build 35.28 GiB Q8_0 + Q4_0 65k draft head (no BF16 shard download)
+set -euo pipefail
+
+MODELS_DIR=$(cd "$(dirname "$0")" && pwd)
+REPO_ROOT=$(cd "$MODELS_DIR/.." && pwd)
+ENGINE_ROOT="${ENGINE_ROOT:-$REPO_ROOT/.engine}"
+MODE="${MODE:-q5-exps}"
+
+cd "$MODELS_DIR"
+
+if [ "$MODE" = "q8" ]; then
+    OUT_GGUF="Ornith-1.5-35B-peregrine-v2-Q8_0.gguf"
+else
+    OUT_GGUF="Ornith-1.5-35B-peregrine-v2-Q5_0-exps.gguf"
+fi
+
+if [ -n "${PEREGRINE_GGUF_URL:-}" ]; then
+    echo "Downloading pre-built GGUF to models/$OUT_GGUF..."
+    curl -fL -C - -o "$OUT_GGUF.part" "$PEREGRINE_GGUF_URL"
+    if [ -n "${PEREGRINE_GGUF_SHA256:-}" ]; then
+        echo "$PEREGRINE_GGUF_SHA256  $OUT_GGUF.part" | sha256sum -c --quiet
+    fi
+    mv "$OUT_GGUF.part" "$OUT_GGUF"
+    echo "Ready: $MODELS_DIR/$OUT_GGUF"
+    exit 0
+fi
+
+VENDOR_GGUF="Ornith-1.5-35B-Q8_0.gguf"
+VENDOR_REV="12393612fd4f730ff5aadc23e9b8f9648aa49ceb"
+VENDOR_SHA256="de46c4baf4b4dd85ea438bb0f757f21c38841a353506579979bba114311658c3"
+
+if [ ! -f "$VENDOR_GGUF" ]; then
+    echo "Downloading vendor $VENDOR_GGUF..."
+    curl -fL -C - -o "$VENDOR_GGUF.part" \
+        "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF/resolve/$VENDOR_REV/$VENDOR_GGUF"
+    echo "$VENDOR_SHA256  $VENDOR_GGUF.part" | sha256sum -c --quiet
+    mv "$VENDOR_GGUF.part" "$VENDOR_GGUF"
+fi
+
+[ -d "$ENGINE_ROOT/strix-llama.cpp/gguf-py" ] || {
+    echo "Run engine/build.sh first so .engine/strix-llama.cpp exists." >&2
+    exit 1
+}
+
+if [ ! -x "$ENGINE_ROOT/venv/bin/python" ]; then
+    python3 -m venv "$ENGINE_ROOT/venv"
+fi
+PYTHON="$ENGINE_ROOT/venv/bin/python"
+"$PYTHON" -m pip install -q numpy pyyaml
+
+LIBGGML="$ENGINE_ROOT/strix-llama.cpp/build/bin/libggml-base.so"
+export PYTHONPATH="$ENGINE_ROOT/strix-llama.cpp/gguf-py${PYTHONPATH:+:$PYTHONPATH}"
+
+"$PYTHON" "$MODELS_DIR/export_peregrine.py" \
+    --source-q8 "$MODELS_DIR/$VENDOR_GGUF" \
+    --output "$MODELS_DIR/$OUT_GGUF" \
+    --draft-ids "$MODELS_DIR/draft-ids-65536.npy" \
+    --mode "$MODE" \
+    --libggml "$LIBGGML" \
+    --threads "${THREADS:-16}"
