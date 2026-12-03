@@ -15,8 +15,8 @@ Tested configuration:
 - `git`, `curl`, `python3` (with `venv`), `sha256sum`
 - `cmake` and `ninja` (if missing from `PATH`, `engine/build.sh` installs them into `.engine/venv`)
 - Disk space:
-  - Building `q5-exps` locally requires about `65 GB` temporary free space (`35.3 GB` vendor `Q8_0` GGUF + `23.75 GB` output GGUF + one `~4 GB` BF16 shard at a time). You can delete `models/Ornith-1.5-35B-Q8_0.gguf` once the export finishes.
-  - Downloading a pre-built GGUF via `PEREGRINE_GGUF_URL` requires `25 GB`.
+  - Downloading the pre-built `Q5_0-exps` GGUF with `models/make.sh` requires `25 GB`.
+  - Building `q5-exps` locally via `BUILD_FROM_SOURCE=1 models/make.sh` requires about `65 GB` temporary free space (`35.3 GB` vendor `Q8_0` GGUF + `23.75 GB` output GGUF + one `~4 GB` BF16 shard at a time). You can delete `models/Ornith-1.5-35B-Q8_0.gguf` once the export finishes.
 
 ## 1. Build the Engine
 
@@ -37,31 +37,29 @@ Optional environment overrides:
 
 ## 2. Obtain or Build the Model
 
-### Option A: Build `Q5_0-exps` (`23.75 GiB`, Recommended)
+### Option A: Download Pre-Built `Q5_0-exps` (`23.75 GiB`, Default)
 
 ```bash
 models/make.sh
 ```
 
-This downloads the pinned vendor `Ornith-1.5-35B-Q8_0.gguf` (SHA256 verified), streams each of the 16 BF16 shards from `ornith-ai/Ornith-1.5-35B-A3B` one at a time, quantizes all 123 routed expert tensors (`41 layers x 3`) directly from BF16 to `Q5_0` via `libggml-base.so`, attaches the 65,536-row `Q4_0` MTP draft head (`models/draft-ids-65536.npy`), and writes `models/Ornith-1.5-35B-peregrine-v2-Q5_0-exps.gguf`.
+Downloads `Ornith-1.5-35B-peregrine-v2-Q5_0-exps.gguf` from [xazzzzzzz/Peregrine-v2-35B-A3B-GGUF](https://huggingface.co/xazzzzzzz/Peregrine-v2-35B-A3B-GGUF) at the pinned revision and verifies its SHA256 checksum. Pass `PEREGRINE_GGUF_URL="https://..."` (and optionally `PEREGRINE_GGUF_SHA256="<sha256>"`) to fetch from a custom mirror.
 
-### Option B: Build Lossless-Trunk `Q8_0` (`35.28 GiB`)
+### Option B: Build `Q5_0-exps` from Vendor Weights (`23.75 GiB`)
+
+```bash
+BUILD_FROM_SOURCE=1 models/make.sh
+```
+
+Downloads the pinned vendor `Ornith-1.5-35B-Q8_0.gguf` (SHA256 verified), streams each of the 16 BF16 shards from `ornith-ai/Ornith-1.5-35B-A3B` one at a time, quantizes all 123 routed expert tensors (`41 layers x 3`) directly from BF16 to `Q5_0` via `libggml-base.so`, attaches the 65,536-row `Q4_0` MTP draft head (`models/draft-ids-65536.npy`), and writes `models/Ornith-1.5-35B-peregrine-v2-Q5_0-exps.gguf`.
+
+### Option C: Build Lossless-Trunk `Q8_0` (`35.28 GiB`)
 
 ```bash
 MODE=q8 models/make.sh
 ```
 
 Keeps all vendor `Q8_0` routed experts untouched and attaches only the 65,536-row `Q4_0` MTP draft head (`0.000` KLD vs vendor `Q8_0`, no BF16 shard download).
-
-### Option C: Download a Pre-Built GGUF
-
-When a pre-built GGUF URL is hosted (for example on Hugging Face):
-
-```bash
-PEREGRINE_GGUF_URL="https://..." models/make.sh
-```
-
-Optionally pass `PEREGRINE_GGUF_SHA256="<sha256>"` to verify the download.
 
 ## 3. Serve Peregrine
 
@@ -115,7 +113,7 @@ curl -sf http://127.0.0.1:8087/v1/chat/completions \
   | jq '.timings'
 ```
 
-## Memory Sizing and Co-Residency
+## Memory Sizing
 
 Because only 10 of 40 layers in `Ornith-1.5-35B-A3B` use full KV attention (30 layers are constant-memory Gated DeltaNet recurrent states), long context is unusually cheap:
 
@@ -127,7 +125,7 @@ Because only 10 of 40 layers in `Ornith-1.5-35B-A3B` use full KV attention (30 l
 | Host prompt cache (`--cache-ram 8192`) | `8.00 GiB` |
 | **Total at 262k context** | **`~37 GiB`** |
 
-On a 128 GB Strix Halo system, Peregrine v2 (`262k` context) runs comfortably alongside embedding, reranker, and companion 27B/35B models in ~95 GiB GTT total with zero swap.
+32 GB unified memory fits Peregrine v2 up to 64k context (`~25 GiB`), 48 GB+ fits the full 262k context window plus an 8 GiB host prompt cache (`~37 GiB`), and 128 GB Strix Halo systems retain over 80 GiB of free GTT memory.
 
 ## Important Serving Note: Do Not Enable `--dry-*`
 

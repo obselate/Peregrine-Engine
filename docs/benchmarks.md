@@ -18,8 +18,6 @@ Single-stream prompts with `cache_prompt: false`, temperature `0.6`, top_p `0.95
 | `Qwen3.5-35B-A3B` (`UD-Q4_K_XL` AR) | `20.71 GiB` | `58.7` | `56.4` | `54.1` | `50.1` | `44.4` | `2,716` | `413 ms` | `52.4 s` |
 | `Qwen3.5-35B-A3B` (`Q8_0` AR) | `34.37 GiB` | `54.0` | `52.3` | `50.8` | `46.8` | `42.1` | `2,605` | `462 ms` | `47.0 s` |
 | `Qwen3.8-27B` Dense (`Q4_K_XL` MTP) | `16.45 GiB` | `25.0` | `24.6` | `18.1` | `18.7` | `18.0` | `418` | `2.45 s` | `341.6 s` |
-| `Qwen3.8-Flash-Next` (Halogen MTP ref) | `99.7 GiB` | `68.0` | `68.0` | - | - | `55.0` | `1,950` | `520 ms` | `34.0 s` |
-| `Qwen3.8-Flash-Next` (Gufo MTP ref) | `99.7 GiB` | `44.5` | `44.5` | `40.6` | `40.0` | `39.2` | `1,749` | `580 ms` | `41.0 s` |
 
 ## 2. Coding, Strict TypeScript 6.0, Math, and Loop Stability
 

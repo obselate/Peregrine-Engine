@@ -30,7 +30,7 @@
 <rect x="761.0" y="251.0" width="354.0" height="220.0" fill="#000000"/>
 <text x="792.0" y="298.0" fill="#9a9a9a" font-family="Archivo" font-size="12" font-weight="500" letter-spacing="2">MODEL FOOTPRINT</text>
 <text x="792.0" y="372.0" fill="#ffffff" font-family="Archivo" font-size="56" font-weight="800">23.75 <tspan font-size="20" font-weight="500" fill="#9a9a9a">GiB</tspan></text>
-<text x="792.0" y="414.0" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="13">4.2x smaller than Flash-Next (99.7 GiB)</text>
+<text x="792.0" y="414.0" fill="#9a9a9a" font-family="IBM Plex Mono" font-size="13">-32.7% vs Base Q8_0 · ~5 GiB KV at 262k</text>
 <rect x="1117.0" y="251.0" width="354.0" height="220.0" fill="#000000"/>
 <text x="1148.0" y="298.0" fill="#9a9a9a" font-family="Archivo" font-size="12" font-weight="500" letter-spacing="2">QUALITY &amp; STABILITY</text>
 <text x="1148.0" y="372.0" fill="#ffffff" font-family="Archivo" font-size="56" font-weight="800">99.08%</text>
