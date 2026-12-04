@@ -42,32 +42,34 @@ Graded with Deno `2.9.8` (strict TypeScript `6.0.3`, zero-`any` check, negative 
 
 ## 4. SWE-bench Verified (Air-Gapped OpenHands, 13-Task Stock Comparison Slice)
 
-Evaluated inside `--internal` air-gapped Docker containers (zero internet/DNS, `.git` history squashed to a single `base` commit) using the official `swebench.harness.run_evaluation` grader on the 13-task comparison slice (`3` `astropy` + `10` `django` tasks), identical OpenHands configuration (`temperature: 1.0`, `262,144` context):
+Evaluated inside `--internal` air-gapped Docker containers (zero internet/DNS, `.git` history squashed to a single `base` commit) using the official `swebench.harness.run_evaluation` grader on the 13-task comparison slice (`3` `astropy` + `10` `django` tasks):
 
-| Run | Model / Footprint | Resolved | Rate | Time |
-|---|---|---:|---:|---:|
-| **Peregrine v2 (`Q5_0-exps`)** | `23.75 GiB` | **8 / 13** | **61.5%** | `3.65h` solve (`5.37h` wall) |
-| Stock `Ornith-1.5-35B-A3B` (`Q8_0`) | `35.28 GiB` | `9 / 13` | `69.2%` | `10.2h` total (`47.3m/task`) |
-| Peregrine v1 (`pool-16` `Q8_0`) | `35.28 GiB` | `7 / 13` | `53.8%` | - |
-| Peregrine v1 (`nopool` `Q8_0`) | `35.28 GiB` | `7 / 13` | `53.8%` | `6.5h` total |
+| Run | Model / Footprint | Harness / Sampling | Resolved | Rate | Time | Calls |
+|---|---|---|---:|---:|---:|---:|
+| **Peregrine v2 Default (`Q5_0-exps`)** | `23.75 GiB` | Default OpenHands (`temp 1.0`, no think cap) | **8 / 13** | **61.5%** | `3.65h` solve (`5.37h` wall) | `833` |
+| Peregrine v2 Lean v2 (`Q5_0-exps`) | `23.75 GiB` | Lean 4-step, `/testbed` unified, finish guard, `temp 0.3`, `4096` think cap | `7 / 13` | `53.8%` | **`1.19h` solve (`5m 29s/task`)** | **`490`** |
+| Peregrine v2 Lean v1 (`Q5_0-exps`) | `23.75 GiB` | Lean 4-step, `temp 0.6`, `2048` think cap (`1331` soft) | `6 / 13` | `46.2%` | `2.41h` solve | `630` |
+| Stock `Ornith-1.5-35B-A3B` (`Q8_0`) | `35.28 GiB` | Default OpenHands (`temp 1.0`) | `9 / 13` | `69.2%` | `10.2h` total (`47.3m/task`) | - |
+| Peregrine v1 (`pool-16` `Q8_0`) | `35.28 GiB` | Default OpenHands (`temp 1.0`) | `7 / 13` | `53.8%` | - | - |
+| Peregrine v1 (`nopool` `Q8_0`) | `35.28 GiB` | Default OpenHands (`temp 1.0`) | `7 / 13` | `53.8%` | `6.5h` total | - |
 
 ### Per-Task Breakdown
 
-| # | Instance | Peregrine v2 | Stock `Q8_0` | v1 `pool-16` | v1 `nopool` | v2 Solve Time |
-|---:|---|---:|---:|---:|---:|---:|
-| 1 | `astropy__astropy-13033` | FAIL | FAIL | FAIL | FAIL | `9m 16s` |
-| 2 | `astropy__astropy-14995` | **PASS** | PASS | PASS | PASS | `10m 37s` |
-| 3 | `astropy__astropy-7336` | **PASS** | PASS | PASS | PASS | `9m 36s` |
-| 4 | `django__django-10097` | FAIL | FAIL | FAIL | FAIL | `41m 23s` |
-| 5 | `django__django-10880` | **PASS** | PASS | FAIL | PASS | `7m 55s` |
-| 6 | `django__django-10973` | FAIL | PASS | PASS | FAIL | `6m 34s` |
-| 7 | `django__django-10999` | FAIL | FAIL | FAIL | FAIL | `2m 53s` |
-| 8 | `django__django-11066` | **PASS** | PASS | PASS | PASS | `12m 28s` |
-| 9 | `django__django-11292` | **PASS** | PASS | PASS | PASS | `13m 50s` |
-| 10 | `django__django-11728` | **PASS** | PASS | FAIL | FAIL | `12m 24s` |
-| 11 | `django__django-11740` | **PASS** | PASS | PASS | PASS | `13m 14s` |
-| 12 | `django__django-11820` | FAIL | FAIL | FAIL | FAIL | `1h 15m` |
-| 13 | `django__django-11880` | **PASS** | PASS | PASS | PASS | `3m 01s` |
+| # | Instance | v2 Default | v2 Lean v2 | v2 Lean v1 | Stock `Q8_0` | Default Solve | Lean v2 Solve (Calls) |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | `astropy__astropy-13033` | FAIL | FAIL | FAIL | FAIL | `9m 16s` | `4m 12s` (`27`) |
+| 2 | `astropy__astropy-14995` | **PASS** | **PASS** | PASS | PASS | `10m 37s` | `4m 12s` (`30`) |
+| 3 | `astropy__astropy-7336` | **PASS** | **PASS** | PASS | PASS | `9m 36s` | `2m 08s` (`24`) |
+| 4 | `django__django-10097` | FAIL | FAIL | FAIL | FAIL | `41m 23s` | `13m 30s` (`67`) |
+| 5 | `django__django-10880` | **PASS** | **PASS** | PASS | PASS | `7m 55s` | `6m 46s` (`65`) |
+| 6 | `django__django-10973` | FAIL | **PASS** | FAIL | PASS | `6m 34s` | `4m 52s` (`31`) |
+| 7 | `django__django-10999` | FAIL | FAIL | FAIL | FAIL | `2m 53s` | `2m 40s` (`21`) |
+| 8 | `django__django-11066` | **PASS** | **PASS** | PASS | PASS | `12m 28s` | `0m 59s` (`11`) |
+| 9 | `django__django-11292` | **PASS** | FAIL | FAIL | PASS | `13m 50s` | `16m 31s` (`68`) |
+| 10 | `django__django-11728` | **PASS** | FAIL | FAIL | PASS | `12m 24s` | `3m 23s` (`24`) |
+| 11 | `django__django-11740` | **PASS** | **PASS** | PASS | PASS | `13m 14s` | `3m 47s` (`52`) |
+| 12 | `django__django-11820` | FAIL | FAIL | NOPATCH | FAIL | `1h 15m` | `5m 04s` (`40`) |
+| 13 | `django__django-11880` | **PASS** | **PASS** | PASS | PASS | `3m 01s` | `3m 11s` (`30`) |
 
-- **12 / 13 agreement with Stock**: Peregrine v2 matched Stock `Q8_0` on 12 of 13 tasks (all 4 Stock failures and 8 passes, including `django__django-11728` where both Peregrine v1 variants failed), in roughly half the wall time and 37% smaller memory footprint.
-- **Agent harness overhead note**: Removing unused OpenHands public skills, dropping `think` and `task_tracker` tools, replacing the 8-phase prompt with a direct 4-step workflow, and setting `temperature: 0.6` with a `2048`-token per-turn thinking cap (`1331` soft landing) reduced Turn 1 prompt overhead by **79.4%** (`17,442` -> `3,588` tokens) and cut `astropy__astropy-14995` solve time from `10m 37s` (`57` calls) down to `3m 07s` (`29` calls).
+- **12 / 13 agreement with Stock (v2 Default)**: Peregrine v2 Default matched Stock `Q8_0` on 12 of 13 tasks (all 4 Stock failures and 8 passes, including `django__django-11728` where both Peregrine v1 variants failed), in roughly half the wall time and 37% smaller memory footprint.
+- **Lean harness ablation (Lean v1 -> Lean v2)**: Dropping unused public skills, `think`, and `task_tracker` cut Turn 1 prompt overhead by **79.4%** (`17,442` -> `3,588` tokens). Adding `/testbed` symlink unification, a 4-gate pre-`finish` verification guard, `temperature: 0.3`, a `4096`-token thinking cap (`3072` soft), and `90`-event condensation lifted Lean accuracy from `6 / 13` to `7 / 13` (recovering `django__django-10973` with `13 / 13` exact gold file localization and zero `NOPATCH` or max-iteration timeouts) while cutting total solve time to **`1.19h`** (`3.1x` faster and `41.2%` fewer calls than v2 Default, `8.6x` faster than Stock `Q8_0`).
